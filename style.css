@@ -181,11 +181,6 @@ h2 {
   margin-bottom: 1.75rem;
 }
 
-.pubs-panel[data-view="curiosities"] .pub:not([data-curiosity]),
-.pubs-panel[data-view="curiosities"] .year-group:not([data-has-curiosity]) {
-  display: none;
-}
-
 .pub-body {
   flex: 1;
   min-width: 0;
