@@ -94,6 +94,69 @@ a:focus-visible {
   margin: 0 0 0.6rem;
 }
 
+.about .motivation {
+  margin: 0.8rem 0 0.6rem;
+}
+
+.about .motivation > summary {
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.about .motivation > summary::-webkit-details-marker {
+  display: none;
+}
+
+.about .motivation > summary::after {
+  content: " +";
+}
+
+.about .motivation[open] > summary {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.about .motivation[open] > summary::after {
+  content: " \2212";
+}
+
+.about .motivation-body {
+  padding-top: 0.75rem;
+  overflow: hidden;
+}
+
+.about .motivation blockquote {
+  margin: 0;
+  padding: 0.2rem 0 0.2rem 1.1rem;
+  border-left: 2px solid var(--accent);
+}
+
+.about .motivation blockquote p {
+  margin: 0 0 0.65rem;
+}
+
+.about .motivation blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+#panel-current,
+#panel-list {
+  animation: panel-in 0.2s ease-out;
+}
+
+@keyframes panel-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #panel-current,
+  #panel-list { animation: none; }
+  .tab,
+  .btn { transition: none; }
+}
+
 .about b {
   font-weight: 500;
   color: var(--text-strong);
@@ -119,9 +182,10 @@ h2 {
   appearance: none;
   margin: 0;
   padding: 0.45rem 0.5rem;
-  border: 1px solid var(--muted);
-  border-radius: 4px;
+  border: 1px solid var(--text);
+  border-radius: 2px;
   background: none;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
   color: var(--text);
   font: inherit;
   font-size: 0.95rem;
@@ -220,6 +284,7 @@ h2 {
   letter-spacing: 0.04em;
   line-height: 1.6;
   text-transform: uppercase;
+  transition: border-color 0.15s ease, color 0.15s ease;
 }
 
 .btn:hover,

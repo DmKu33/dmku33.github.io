@@ -90,3 +90,40 @@
     }
   });
 })();
+
+(function () {
+  var box = document.querySelector('details.motivation');
+  if (!box) return;
+  var summary = box.querySelector('summary');
+  var body = box.querySelector('.motivation-body');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var anim = null;
+  var closing = false;
+
+  summary.addEventListener('click', function (e) {
+    if (reduce.matches || !body.animate) return;
+    e.preventDefault();
+    if (anim) {
+      anim.cancel();
+      anim = null;
+      if (closing) { closing = false; return; }
+    }
+    if (!box.open) {
+      box.open = true;
+      var h = body.offsetHeight;
+      anim = body.animate(
+        [{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }],
+        { duration: 220, easing: 'ease-out' }
+      );
+      anim.onfinish = function () { anim = null; };
+    } else {
+      closing = true;
+      var h2 = body.offsetHeight;
+      anim = body.animate(
+        [{ height: h2 + 'px', opacity: 1 }, { height: '0px', opacity: 0 }],
+        { duration: 180, easing: 'ease-in' }
+      );
+      anim.onfinish = function () { box.open = false; closing = false; anim = null; };
+    }
+  });
+})();
