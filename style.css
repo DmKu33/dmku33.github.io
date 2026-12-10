@@ -140,6 +140,12 @@ a:focus-visible {
   margin-bottom: 0;
 }
 
+.about .motivation-date {
+  margin: 0.5rem 0 0 1.1rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
 #panel-current,
 #panel-list {
   animation: panel-in 0.2s ease-out;
